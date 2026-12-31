@@ -20,6 +20,15 @@ app.get("/health", (req, res) => {
     res.json({ status: "healthy"});
 });
 
+// another door (/about)
+app.get("/about", (req, res) => {
+    res.json({
+        developer: "nikhil",
+        stack: "mern + ai",
+        day: 2
+    });
+});
+
 // turn server on and listen for incoming requests
 app.listen(PORT, () => {
     console.log('server is running live at http://localhost:${PORT}');
