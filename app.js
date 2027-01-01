@@ -71,6 +71,43 @@ app.post("/chat", (req, res) => {
     });
 });
 
+// POST route /feedback 
+app.post("/feedback", (req, res) => {
+    // grab the unpackaged data    
+    const payload = req.body;
+
+    // guard 1 - rating type check
+    if (!payload || typeof payload.rating !== "number") {
+        return res.status(400).json({
+            success: false,
+            error: "rating must be a number."
+        });
+    }
+
+    // guard 2 - rating range check
+    if (payload.rating < 1 || payload.rating > 5) {
+        return res.status(400).json({
+            success: false,
+            error: "rating must be between 1 and 5."
+        });
+    }
+
+    // guard 3 - comment check
+    if (typeof payload.comment !== "string" || payload.comment.trim().length <= 0) {
+        return res.status(400).json({
+            success: false,
+            error: "comment cannot be empty."
+        });
+    }
+
+    // if safe, respond with
+    res.json({
+        success: true,
+        message: `thanks for rating us ${payload.rating}/5`,
+        savedComment: payload.comment.trim()
+    });
+});
+
 // turn server on and listen for incoming requests
 app.listen(PORT, () => {
     console.log(`server is running live at http://localhost:${PORT}`);
